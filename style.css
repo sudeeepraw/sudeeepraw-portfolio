@@ -1,0 +1,261 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080b0a;
+    --surface: #111714;
+    --green: #00e6a0;
+    --text: #f5f7f6;
+    --muted: #929b96;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
+
+/* Navigation */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,11,10,0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+/* Hero */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 10% 80px;
+    background:
+        radial-gradient(ellipse at 75% 40%,
+        rgba(0,230,160,0.10), transparent 45%);
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.intro {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 100px);
+    line-height: 1.05;
+    letter-spacing: -5px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    color: #c0c9c4;
+    font-size: clamp(18px, 3vw, 25px);
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.description {
+    color: var(--muted);
+    max-width: 570px;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--green);
+    color: #06110c;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,230,160,0.2);
+}
+
+/* Sections */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 30px;
+    border-top: 1px solid var(--border);
+}
+
+.section h2 {
+    color: var(--text);
+    font-size: 38px;
+    letter-spacing: -1.5px;
+    margin-bottom: 25px;
+}
+
+.section h2::after {
+    content: ".";
+    color: var(--green);
+}
+
+.section p {
+    color: var(--muted);
+    max-width: 750px;
+    font-size: 15px;
+}
+
+/* Skills */
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.skills-list span {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 12px 22px;
+    border-radius: 6px;
+    color: #dce5df;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.skills-list span:hover {
+    border-color: var(--green);
+    color: var(--green);
+    transform: translateY(-3px);
+}
+
+/* Projects */
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 650px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    border-color: var(--green);
+    transform: translateY(-5px);
+}
+
+.project-card h3 {
+    color: var(--green);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+/* Contact */
+
+#contact {
+    text-align: center;
+}
+
+#contact p {
+    margin: 0 auto 25px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 170px 7% 80px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
+}
